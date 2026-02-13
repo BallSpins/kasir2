@@ -11,6 +11,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['data'])) {
   echo "<table border='1'>";
   echo "<tr>";
   foreach ($columns as $cell) {
+    if ($cell == 'products') {
+      continue;
+    }
     echo "<td>" . htmlspecialchars($cell) . "</td>";
   }
   echo "</tr>";
@@ -18,6 +21,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['data'])) {
   foreach ($data as $row) {
       echo "<tr>";
       foreach ($row as $key => $cell) {
+        if ($key == 'products') {
+          continue;
+        }
         echo "<td>";
         // if ($key == 'products') {
         //   $products = json_decode($row, true);
